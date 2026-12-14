@@ -10,6 +10,8 @@ export interface ClientState {
   levels: Record<string, number>;
   /** Блок 3: пріоритет інструменту, ключ "група:номер" */
   tools: Record<string, ToolMark>;
+  /** Блок 3: обрані пункти всередині груп, ключ "група:пункт" */
+  picks: Record<string, boolean>;
   /** Блок 5: план */
   steps: PlanStep[];
   /** Вільні коментарі: state, tools, plan, self, team */
@@ -38,6 +40,7 @@ export const initialState: ClientState = {
   notes: {},
   levels: {},
   tools: {},
+  picks: {},
   steps: [],
   texts: {},
 };

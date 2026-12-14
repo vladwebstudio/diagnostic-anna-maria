@@ -23,6 +23,15 @@ export default function ToolsBlock({ state, update }: Props) {
   const countOf = (m: ToolMark) => groups.filter((_, gi) => markOf(gi) === m).length;
   const firstFull = maxFirst > 0 && countOf("urgent") >= maxFirst;
 
+  const picks = state.picks ?? {};
+  const togglePick = (gi: number, ii: number) => {
+    const next = { ...picks };
+    const k = `${gi}:${ii}`;
+    if (next[k]) delete next[k];
+    else next[k] = true;
+    update({ picks: next });
+  };
+
   const setMark = (gi: number, m: ToolMark) => {
     const tools = { ...state.tools };
     if (tools[String(gi)] === m) delete tools[String(gi)];
@@ -43,11 +52,32 @@ export default function ToolsBlock({ state, update }: Props) {
             >
               <h3 className="font-display text-xl font-semibold leading-tight tracking-tight">{g.title}</h3>
               <ul className="mt-3 divide-y divide-line/70 text-[0.8125rem] leading-snug text-slate-600">
-                {g.items.map((it) => (
-                  <li key={it} className="py-1.5">
-                    {it}
-                  </li>
-                ))}
+                {g.items.map((it, ii) => {
+                  const on = !!picks[`${gi}:${ii}`];
+                  return (
+                    <li key={it} className="py-1">
+                      <button
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => togglePick(gi, ii)}
+                        className={`flex w-full items-start gap-2 rounded-lg px-2 py-1 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-[rgb(var(--acc-ring))] ${
+                          on
+                            ? "bg-[rgb(var(--acc-tint))] font-medium text-slate-900 ring-1 ring-[rgb(var(--acc-soft))]"
+                            : "hover:bg-canvas"
+                        }`}
+                      >
+                        <span
+                          className={`mt-[0.2rem] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border text-[9px] leading-none transition ${
+                            on ? "border-[rgb(var(--acc))] bg-[rgb(var(--acc))] text-white" : "border-slate-300 text-transparent"
+                          }`}
+                        >
+                          ✓
+                        </span>
+                        <span>{it}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="mt-auto grid grid-cols-3 gap-1.5 pt-4">
