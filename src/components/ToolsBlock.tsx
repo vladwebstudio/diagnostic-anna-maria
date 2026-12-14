@@ -60,7 +60,7 @@ export default function ToolsBlock({ state, update }: Props) {
                         type="button"
                         aria-pressed={on}
                         onClick={() => togglePick(gi, ii)}
-                        className={`flex w-full items-start gap-2 rounded-lg px-2 py-1 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-[rgb(var(--acc-ring))] ${
+                        className={`-mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2 rounded-md px-1.5 py-0.5 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-[rgb(var(--acc-ring))] ${
                           on
                             ? "bg-[rgb(var(--acc-tint))] font-medium text-slate-900 ring-1 ring-[rgb(var(--acc-soft))]"
                             : "hover:bg-canvas"
