@@ -51,23 +51,23 @@ export default function ToolsBlock({ state, update }: Props) {
               style={cur ? { boxShadow: marks[cur].glow } : undefined}
             >
               <h3 className="font-display text-xl font-semibold leading-tight tracking-tight">{g.title}</h3>
-              <ul className="mt-3 divide-y divide-line/70 text-[0.8125rem] leading-snug text-slate-600">
+              <ul className="mt-3 flex flex-1 flex-col divide-y divide-line/70 text-[0.8125rem] leading-snug text-slate-600">
                 {g.items.map((it, ii) => {
                   const on = !!picks[`${gi}:${ii}`];
                   return (
-                    <li key={it} className="py-1">
+                    <li key={it} className="flex flex-1 items-center py-1">
                       <button
                         type="button"
                         aria-pressed={on}
                         onClick={() => togglePick(gi, ii)}
-                        className={`-mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2 rounded-md px-1.5 py-0.5 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-[rgb(var(--acc-ring))] ${
+                        className={`-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2 rounded-md px-1.5 py-0.5 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-[rgb(var(--acc-ring))] ${
                           on
                             ? "bg-[rgb(var(--acc-tint))] font-medium text-slate-900 ring-1 ring-[rgb(var(--acc-soft))]"
                             : "hover:bg-canvas"
                         }`}
                       >
                         <span
-                          className={`mt-[0.2rem] flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border text-[9px] leading-none transition ${
+                          className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border text-[9px] leading-none transition ${
                             on ? "border-[rgb(var(--acc))] bg-[rgb(var(--acc))] text-white" : "border-slate-300 text-transparent"
                           }`}
                         >
